@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glowLeft" cx="12%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#A7F3D0" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="88%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#BFDBFE" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBottom" cx="50%" cy="95%" r="55%">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="subtleGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#0F172A" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fadeBottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="820" fill="#FFFFFF"/>
+  <rect width="1440" height="820" fill="url(#subtleGrid)"/>
+  <rect width="1440" height="820" fill="url(#glowLeft)"/>
+  <rect width="1440" height="820" fill="url(#glowRight)"/>
+  <rect width="1440" height="820" fill="url(#glowBottom)"/>
+
+  <!-- Flowing subtle tech curves -->
+  <path d="M-80 620 C 260 510, 520 710, 880 560 C 1140 450, 1310 530, 1520 420" fill="none" stroke="#10B981" stroke-opacity="0.16" stroke-width="2"/>
+  <path d="M-80 660 C 290 550, 560 740, 920 590 C 1180 480, 1340 560, 1520 460" fill="none" stroke="#3B82F6" stroke-opacity="0.14" stroke-width="1.5"/>
+  <path d="M-40 160 C 240 240, 480 80, 820 180 C 1090 260, 1280 120, 1500 200" fill="none" stroke="#10B981" stroke-opacity="0.10" stroke-width="1.5"/>
+
+  <!-- Subtle node accents -->
+  <circle cx="180" cy="210" r="4" fill="#10B981" fill-opacity="0.32"/>
+  <circle cx="1260" cy="185" r="4" fill="#3B82F6" fill-opacity="0.28"/>
+  <circle cx="1320" cy="490" r="5" fill="#10B981" fill-opacity="0.25"/>
+  <circle cx="120" cy="585" r="5" fill="#3B82F6" fill-opacity="0.25"/>
+
+  <!-- Seamless fade into white below -->
+  <rect width="1440" height="820" fill="url(#fadeBottom)"/>
+</svg>
