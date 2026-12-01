@@ -1093,10 +1093,13 @@
       if (!buttons.length || !cards.length) return;
 
       const isLight = section.getAttribute('data-theme') === 'light';
+      const isOrange = section.getAttribute('data-accent') === 'orange';
+      const activeBg = isLight ? (isOrange ? '#FFF7ED' : '#EEF2FF') : 'rgba(255,255,255,0.06)';
+      const activeBorder = isLight ? (isOrange ? '#ea580c' : '#6366f1') : 'rgba(99,102,241,0.45)';
       const setActive = (id) => {
         buttons.forEach(btn => {
           const active = btn.getAttribute('data-curriculum-target') === id;
-          btn.style.background = active ? (isLight ? '#EEF2FF' : 'rgba(255,255,255,0.06)') : 'transparent';
+          btn.style.background = active ? activeBg : 'transparent';
           btn.style.padding = active ? '18px 16px' : '18px 0';
           btn.style.margin = active ? '0 -16px' : '0';
           btn.style.borderRadius = active ? '14px' : '0';
@@ -1105,7 +1108,7 @@
           if (t) t.style.color = active ? (isLight ? '#0f172a' : '#ffffff') : (isLight ? '#475569' : '#94a3b8');
         });
         cards.forEach(card => {
-          card.style.borderColor = card.id === id ? (isLight ? '#6366f1' : 'rgba(99,102,241,0.45)') : (isLight ? '#e2e8f0' : 'rgba(255,255,255,0.10)');
+          card.style.borderColor = card.id === id ? activeBorder : (isLight ? '#e2e8f0' : 'rgba(255,255,255,0.10)');
         });
       };
 
@@ -1134,13 +1137,25 @@
   }
 
   function setupSalaryGrowth() {
-    const SALARY_LEVELS = {
-      entry: { min: '₹14 LPA', avg: '₹20 LPA', max: '₹28 LPA', minPct: 35, avgPct: 55, maxPct: 85, companies: ['Infosys', 'TCS', 'Wipro', 'Accenture', 'Cognizant'] },
-      mid: { min: '₹22 LPA', avg: '₹35 LPA', max: '₹50 LPA', minPct: 40, avgPct: 65, maxPct: 92, companies: ['Microsoft', 'Amazon', 'Google', 'Cohere', 'Mistral'] },
-      senior: { min: '₹40 LPA', avg: '₹60 LPA', max: '₹80 LPA', minPct: 45, avgPct: 70, maxPct: 100, companies: ['OpenAI', 'Anthropic', 'DeepMind', 'Meta AI', 'Apple'] },
+    const DOMAIN_SALARY = {
+      AgenticAndGenAI: {
+        entry: { min: '₹14 LPA', avg: '₹20 LPA', max: '₹28 LPA', minPct: 35, avgPct: 55, maxPct: 85, companies: ['Infosys', 'TCS', 'Wipro', 'Accenture', 'Cognizant'] },
+        mid: { min: '₹22 LPA', avg: '₹35 LPA', max: '₹50 LPA', minPct: 40, avgPct: 65, maxPct: 92, companies: ['Microsoft', 'Amazon', 'Google', 'Cohere', 'Mistral'] },
+        senior: { min: '₹40 LPA', avg: '₹60 LPA', max: '₹80 LPA', minPct: 45, avgPct: 70, maxPct: 100, companies: ['OpenAI', 'Anthropic', 'DeepMind', 'Meta AI', 'Apple'] },
+      },
+      SoftwareDeveloper: {
+        entry: { min: '₹8 LPA', avg: '₹12 LPA', max: '₹15 LPA', minPct: 35, avgPct: 55, maxPct: 85, companies: ['TCS', 'Infosys', 'Wipro', 'Accenture', 'Cognizant'] },
+        mid: { min: '₹15 LPA', avg: '₹24 LPA', max: '₹35 LPA', minPct: 40, avgPct: 65, maxPct: 92, companies: ['IBM', 'Deloitte', 'Capgemini', 'Oracle', 'Microsoft'] },
+        senior: { min: '₹30 LPA', avg: '₹45 LPA', max: '₹60 LPA', minPct: 45, avgPct: 70, maxPct: 100, companies: ['Amazon', 'Google', 'Atlassian', 'Uber', 'Intuit'] },
+      },
     };
 
     document.querySelectorAll('[data-salary-growth="true"]').forEach(section => {
+      const domain = section.getAttribute('data-salary-domain') || 'AgenticAndGenAI';
+      const isOrange = section.getAttribute('data-accent') === 'orange';
+      const accentHex = isOrange ? '#ea580c' : '#0F6F42';
+      const accentGlow = isOrange ? '0 4px 20px rgba(234,88,12,0.14)' : '0 4px 20px rgba(15,111,66,0.12)';
+      const SALARY_LEVELS = DOMAIN_SALARY[domain] || DOMAIN_SALARY.AgenticAndGenAI;
       const tabs = Array.from(section.querySelectorAll('[data-salary-tab]'));
       const minVal = section.querySelector('[data-salary-val="min"]');
       const avgVal = section.querySelector('[data-salary-val="avg"]');
@@ -1156,10 +1171,10 @@
         tabs.forEach(btn => {
           const active = btn.getAttribute('data-salary-tab') === key;
           btn.style.background = active ? '#ffffff' : '#f8fafc';
-          btn.style.border = active ? '1.5px solid #0F6F42' : '1px solid #e2e8f0';
-          btn.style.boxShadow = active ? '0 4px 20px rgba(15,111,66,0.12)' : 'none';
+          btn.style.border = active ? `1.5px solid ${accentHex}` : '1px solid #e2e8f0';
+          btn.style.boxShadow = active ? accentGlow : 'none';
           const lbl = btn.querySelector('[data-salary-label="true"]');
-          if (lbl) lbl.style.color = active ? '#0F6F42' : '#475569';
+          if (lbl) lbl.style.color = active ? accentHex : '#475569';
           const arrow = btn.querySelector('[data-salary-arrow="true"]');
           if (arrow) arrow.style.display = active ? 'none' : 'inline';
         });
