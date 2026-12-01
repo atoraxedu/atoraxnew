@@ -1,13 +1,35 @@
 import React, { useState } from 'react';
+import axios from 'axios';
+import API from '../API';
 import AtoraxPageShell from '../components/AtoraxPageShell';
 
 export default function ContactPage() {
+  const [form, setForm] = useState({ fullName: '', email: '', phone: '', message: '' });
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    e.target.reset();
+    setSubmitting(true);
+    setError('');
+    setSubmitted(false);
+    try {
+      await axios.post(`${API}/api/adv-leads/submit-adv-form-lead`, {
+        fullName: form.fullName,
+        email: form.email,
+        phone: form.phone,
+        domain: 'Contact Inquiry',
+        source: 'Website Contact Page',
+        remarks: form.message,
+      });
+      setSubmitted(true);
+      setForm({ fullName: '', email: '', phone: '', message: '' });
+    } catch (err) {
+      setError(err.response?.data?.message || 'Unable to submit right now. Please try again or email support@atorax.com.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -53,23 +75,24 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 <div>
                   <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>Full Name</label>
-                  <input type="text" required placeholder="Enter your name" style={{ width: '100%', padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px' }} />
+                  <input type="text" required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} placeholder="Enter your name" style={{ width: '100%', padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px' }} />
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>Email Address</label>
-                  <input type="email" required placeholder="you@example.com" style={{ width: '100%', padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px' }} />
+                  <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@example.com" style={{ width: '100%', padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px' }} />
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>Phone Number</label>
-                  <input type="tel" required placeholder="+91 98765 43210" style={{ width: '100%', padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px' }} />
+                  <input type="tel" required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+91 98765 43210" style={{ width: '100%', padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px' }} />
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>Message / Query</label>
-                  <textarea rows={4} required placeholder="How can we help you?" style={{ width: '100%', padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px' }} />
+                  <textarea rows={4} required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="How can we help you?" style={{ width: '100%', padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px' }} />
                 </div>
-                <button type="submit" style={{ backgroundColor: '#0052FF', color: '#ffffff', padding: '13px 24px', borderRadius: '8px', fontWeight: 600, fontSize: '15px', border: 'none', cursor: 'pointer' }}>
-                  SUBMIT DETAILS
+                <button type="submit" disabled={submitting} style={{ backgroundColor: '#0052FF', color: '#ffffff', padding: '13px 24px', borderRadius: '8px', fontWeight: 600, fontSize: '15px', border: 'none', cursor: submitting ? 'not-allowed' : 'pointer', opacity: submitting ? 0.7 : 1 }}>
+                  {submitting ? 'SUBMITTING...' : 'SUBMIT DETAILS'}
                 </button>
+                {error && <p style={{ color: '#dc2626', fontWeight: 600, fontSize: '14px' }}>{error}</p>}
                 {submitted && (
                   <p style={{ color: '#177548', fontWeight: 600, fontSize: '14px' }}>
                     &#10003; Thank you! Our Atorax team will contact you shortly.

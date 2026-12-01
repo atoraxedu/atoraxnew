@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <radialGradient id="glowMint" cx="88%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#d1fae5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="12%" cy="88%" r="50%">
+      <stop offset="0%" stop-color="#c7d2fe" stop-opacity="0.58"/>
+      <stop offset="55%" stop-color="#e0e7ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassFacet1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#e0e7ff" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="glassFacet2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#base)"/>
+  <rect width="800" height="600" fill="url(#glowMint)"/>
+  <rect width="800" height="600" fill="url(#glowIndigo)"/>
+
+  <!-- 3D Isometric Glassmorphic Ribbon / Facets (Top-Right) -->
+  <g opacity="0.78">
+    <polygon points="560,-30 830,-30 830,210 660,150" fill="url(#glassFacet2)" stroke="#cbd5e1" stroke-opacity="0.45" stroke-width="1.2"/>
+    <polygon points="620,20 820,80 760,240 560,165" fill="#ffffff" fill-opacity="0.5" stroke="#a7f3d0" stroke-opacity="0.6" stroke-width="1"/>
+    <circle cx="725" cy="78" r="54" fill="#d1fae5" fill-opacity="0.35"/>
+  </g>
+
+  <!-- 3D Isometric Glassmorphic Facets (Bottom-Left) -->
+  <g opacity="0.78">
+    <polygon points="-30,410 190,470 250,630 -30,630" fill="url(#glassFacet1)" stroke="#cbd5e1" stroke-opacity="0.45" stroke-width="1.2"/>
+    <polygon points="30,450 220,515 160,625 -20,575" fill="#ffffff" fill-opacity="0.52" stroke="#c7d2fe" stroke-opacity="0.6" stroke-width="1"/>
+    <circle cx="88" cy="535" r="46" fill="#e0e7ff" fill-opacity="0.38"/>
+  </g>
+</svg>

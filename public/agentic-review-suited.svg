@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#fcfdff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="curve1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#e0e7ff" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="curve2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.45"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="-6" dy="-6" stdDeviation="12" flood-color="#94a3b8" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <path d="M 380 600 C 480 490, 620 430, 800 390 L 800 600 Z" fill="url(#curve1)" filter="url(#softShadow)"/>
+  <path d="M 520 600 C 600 520, 700 480, 800 460 L 800 600 Z" fill="url(#curve2)"/>
+</svg>

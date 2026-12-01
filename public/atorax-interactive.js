@@ -405,13 +405,13 @@
         <p id="atoraxModalSub">Speak with an Atorax advisor to get a personalized AI &amp; tech roadmap.</p>
         <form id="atoraxModalForm">
           <label>Full Name</label>
-          <input type="text" placeholder="Enter your full name" required />
+          <input name="fullName" type="text" placeholder="Enter your full name" required />
           <label>Email Address</label>
-          <input type="email" placeholder="you@company.com" required />
+          <input name="email" type="email" placeholder="you@company.com" required />
           <label>Phone Number</label>
-          <input type="tel" placeholder="+91 98765 43210" required />
+          <input name="phone" type="tel" placeholder="+91 98765 43210" required />
           <label>Program of Interest</label>
-          <select>
+          <select name="domain">
             <option>Software &amp; AI Engineering</option>
             <option>Data Science &amp; ML</option>
             <option>AI &amp; ML with Agentic AI</option>
@@ -422,6 +422,7 @@
           <div id="atoraxModalSuccess" style="display:none;margin-top:12px;color:#34d399;font-size:14px;font-weight:600;">
             &#10003; Thank you! An Atorax advisor will reach out shortly.
           </div>
+          <div id="atoraxModalError" style="display:none;margin-top:12px;color:#f87171;font-size:13px;font-weight:600;"></div>
         </form>
       </div>
     `;
@@ -431,10 +432,40 @@
     modalBackdrop.querySelector('.atorax-modal-close').addEventListener('click', closeModal);
     modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
 
-    modalBackdrop.querySelector('#atoraxModalForm').addEventListener('submit', (e) => {
+    modalBackdrop.querySelector('#atoraxModalForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      modalBackdrop.querySelector('#atoraxModalSuccess').style.display = 'block';
-      e.target.reset();
+      const formEl = e.target;
+      const btn = formEl.querySelector('button[type="submit"]');
+      const successEl = modalBackdrop.querySelector('#atoraxModalSuccess');
+      const errorEl = modalBackdrop.querySelector('#atoraxModalError');
+      successEl.style.display = 'none';
+      errorEl.style.display = 'none';
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      try {
+        const apiBase = window.__atoraxApiBase !== undefined ? window.__atoraxApiBase : '';
+        const res = await fetch(`${apiBase}/api/adv-leads/submit-adv-form-lead`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fullName: formEl.fullName.value.trim(),
+            email: formEl.email.value.trim(),
+            phone: formEl.phone.value.trim(),
+            domain: formEl.domain.value,
+            source: 'Website Callback Modal',
+          }),
+        });
+        if (!res.ok) throw new Error('Request failed');
+        successEl.style.display = 'block';
+        formEl.reset();
+      } catch (err) {
+        errorEl.textContent = 'Could not submit right now. Please try again.';
+        errorEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
     });
 
     const CTA_KEYWORDS = ['book', 'talk', 'request', 'apply', 'download', 'register', 'callback', 'session', 'counsel', 'enquire', 'explore', 'get started', 'start free', 'brochure', 'syllabus'];
@@ -1055,6 +1086,102 @@
     loadTrack('4m');
   }
 
+  function setupPremiumCurriculum() {
+    document.querySelectorAll('[data-premium-curriculum="true"]').forEach(section => {
+      const buttons = Array.from(section.querySelectorAll('[data-curriculum-target]'));
+      const cards = Array.from(section.querySelectorAll('[data-curriculum-card="true"]'));
+      if (!buttons.length || !cards.length) return;
+
+      const isLight = section.getAttribute('data-theme') === 'light';
+      const setActive = (id) => {
+        buttons.forEach(btn => {
+          const active = btn.getAttribute('data-curriculum-target') === id;
+          btn.style.background = active ? (isLight ? '#EEF2FF' : 'rgba(255,255,255,0.06)') : 'transparent';
+          btn.style.padding = active ? '18px 16px' : '18px 0';
+          btn.style.margin = active ? '0 -16px' : '0';
+          btn.style.borderRadius = active ? '14px' : '0';
+          btn.style.borderBottom = active ? '1px solid transparent' : (isLight ? '1px solid #e2e8f0' : '1px solid rgba(255,255,255,0.08)');
+          const t = btn.querySelector('[data-curriculum-title="true"]');
+          if (t) t.style.color = active ? (isLight ? '#0f172a' : '#ffffff') : (isLight ? '#475569' : '#94a3b8');
+        });
+        cards.forEach(card => {
+          card.style.borderColor = card.id === id ? (isLight ? '#6366f1' : 'rgba(99,102,241,0.45)') : (isLight ? '#e2e8f0' : 'rgba(255,255,255,0.10)');
+        });
+      };
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-curriculum-target');
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            setActive(targetId);
+            const y = targetEl.getBoundingClientRect().top + window.scrollY - 110;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          const visible = entries.filter(e => e.isIntersecting);
+          if (visible.length > 0) {
+            setActive(visible[0].target.id);
+          }
+        }, { rootMargin: '-100px 0px -60% 0px' });
+        cards.forEach(c => obs.observe(c));
+      }
+    });
+  }
+
+  function setupSalaryGrowth() {
+    const SALARY_LEVELS = {
+      entry: { min: '₹14 LPA', avg: '₹20 LPA', max: '₹28 LPA', minPct: 35, avgPct: 55, maxPct: 85, companies: ['Infosys', 'TCS', 'Wipro', 'Accenture', 'Cognizant'] },
+      mid: { min: '₹22 LPA', avg: '₹35 LPA', max: '₹50 LPA', minPct: 40, avgPct: 65, maxPct: 92, companies: ['Microsoft', 'Amazon', 'Google', 'Cohere', 'Mistral'] },
+      senior: { min: '₹40 LPA', avg: '₹60 LPA', max: '₹80 LPA', minPct: 45, avgPct: 70, maxPct: 100, companies: ['OpenAI', 'Anthropic', 'DeepMind', 'Meta AI', 'Apple'] },
+    };
+
+    document.querySelectorAll('[data-salary-growth="true"]').forEach(section => {
+      const tabs = Array.from(section.querySelectorAll('[data-salary-tab]'));
+      const minVal = section.querySelector('[data-salary-val="min"]');
+      const avgVal = section.querySelector('[data-salary-val="avg"]');
+      const maxVal = section.querySelector('[data-salary-val="max"]');
+      const minBar = section.querySelector('[data-salary-bar="min"]');
+      const avgBar = section.querySelector('[data-salary-bar="avg"]');
+      const maxBar = section.querySelector('[data-salary-bar="max"]');
+      const compWrap = section.querySelector('[data-salary-companies="true"]');
+
+      const selectLevel = (key) => {
+        const d = SALARY_LEVELS[key];
+        if (!d) return;
+        tabs.forEach(btn => {
+          const active = btn.getAttribute('data-salary-tab') === key;
+          btn.style.background = active ? '#ffffff' : '#f8fafc';
+          btn.style.border = active ? '1.5px solid #0F6F42' : '1px solid #e2e8f0';
+          btn.style.boxShadow = active ? '0 4px 20px rgba(15,111,66,0.12)' : 'none';
+          const lbl = btn.querySelector('[data-salary-label="true"]');
+          if (lbl) lbl.style.color = active ? '#0F6F42' : '#475569';
+          const arrow = btn.querySelector('[data-salary-arrow="true"]');
+          if (arrow) arrow.style.display = active ? 'none' : 'inline';
+        });
+        if (minVal) minVal.textContent = d.min;
+        if (avgVal) avgVal.textContent = d.avg;
+        if (maxVal) maxVal.textContent = d.max;
+        if (minBar) minBar.style.height = `${d.minPct}%`;
+        if (avgBar) avgBar.style.height = `${d.avgPct}%`;
+        if (maxBar) maxBar.style.height = `${d.maxPct}%`;
+        if (compWrap) {
+          compWrap.innerHTML = d.companies
+            .map(c => `<span style="background:#ffffff;border-radius:12px;padding:12px 20px;border:1px solid #e2e8f0;font-weight:700;color:#0f172a;font-size:14px;">${c}</span>`)
+            .join('');
+        }
+      };
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => selectLevel(btn.getAttribute('data-salary-tab')));
+      });
+    });
+  }
+
   function init() {
     // Clean up previous portal overlays when React Router navigates
     document.querySelectorAll('.atorax-dropdown, .atorax-drawer-backdrop, .atorax-modal-backdrop').forEach(el => el.remove());
@@ -1062,6 +1189,8 @@
     setupHeaderMenus();
     setupTabs();
     setupProgramsShowcase();
+    setupPremiumCurriculum();
+    setupSalaryGrowth();
     setupAccordions();
     setupFaqs();
     setupShowMorePopup();
