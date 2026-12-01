@@ -49,19 +49,19 @@ const use3DTilt = (config = {}) => {
 import techHeroBg from "../assets/tech_hero_bg.png";
 import advanceHeroNew from "../assets/advance_hero_new.png";
 import agentAiHero from "../assets/agent_ai_hero.png";
-import AdvancedApplyPopup from "../Components/AdvancedApplyPopup";
+import AdvancedApplyPopup from "../components/AdvancedApplyPopup";
 
 // New Landing Page Components
-import LandingWhyAtorax from "../Components/LandingWhyAtorax";
-import LandingWhoIsThisFor from "../Components/LandingWhoIsThisFor";
-import LandingCurriculum from "../Components/LandingCurriculum";
-import LandingMentors from "../Components/LandingMentors";
-import LandingPlacementProcess from "../Components/LandingPlacementProcess";
-import LandingCaseStudies from "../Components/LandingCaseStudies";
-import LandingPricing from "../Components/LandingPricing";
-import LandingAdmissionsFlow from "../Components/LandingAdmissionsFlow";
-import LandingFAQ from "../Components/LandingFAQ";
-import LandingCTA from "../Components/LandingCTA";
+import LandingWhyAtorax from "../components/LandingWhyAtorax";
+import LandingWhoIsThisFor from "../components/LandingWhoIsThisFor";
+import LandingCurriculum from "../components/LandingCurriculum";
+import LandingMentors from "../components/LandingMentors";
+import LandingPlacementProcess from "../components/LandingPlacementProcess";
+import LandingCaseStudies from "../components/LandingCaseStudies";
+import LandingPricing from "../components/LandingPricing";
+import LandingAdmissionsFlow from "../components/LandingAdmissionsFlow";
+import LandingFAQ from "../components/LandingFAQ";
+import LandingCTA from "../components/LandingCTA";
 
 // Local Company Logos
 import amazonLogo from "../assets/company logo/amazon.png.png";

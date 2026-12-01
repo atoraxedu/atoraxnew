@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import AdvancedApplyPopup from "../../../Components/AdvancedApplyPopup";
+import AdvancedApplyPopup from "../../../components/AdvancedApplyPopup";
 
 /**
  * ApplyNowButton

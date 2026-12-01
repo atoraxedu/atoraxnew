@@ -1,4 +1,4 @@
-import PaymentPlanWidget from "../../Components/PaymentPlanWidget";
+import PaymentPlanWidget from "../../components/PaymentPlanWidget";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -47,25 +47,25 @@ import {
 
 import posterImage from "../../../atorax/images/poster/datascience.png";
 import Flashaidlogo from "../../assets/Flashaidlogo.jpg";
-import Certification from "./Components/Certification";
-import StoreSection from "./Components/StoreSection";
-import ClientsCarousel from "../../Components/our_alumni";
-import ApplyNowButton from "./Components/ApplyNowButton";
-import TopOnePercent from "../../Components/TopOnePercent";
-import CareerSupport from "../../Components/CareerSupport";
-import ProgramCohorts from "./Components/ProgramCohorts";
-import AdvanceBanner from "./Components/AdvanceBanner";
+import Certification from "./components/Certification";
+import StoreSection from "./components/StoreSection";
+import ClientsCarousel from "../../components/our_alumni";
+import ApplyNowButton from "./components/ApplyNowButton";
+import TopOnePercent from "../../components/TopOnePercent";
+import CareerSupport from "../../components/CareerSupport";
+import ProgramCohorts from "./components/ProgramCohorts";
+import AdvanceBanner from "./components/AdvanceBanner";
 
 
-import ApplyForm from "./Components/ApplyForm";
-import DownloadBrochureButton from "./Components/DownloadBrochureButton";
-import CountdownTimer from "./Components/CountdownTimer";
+import ApplyForm from "./components/ApplyForm";
+import DownloadBrochureButton from "./components/DownloadBrochureButton";
+import CountdownTimer from "./components/CountdownTimer";
 import dsBrochure from "../../../atorax/DataScienceAdvancedProgram.pdf";
 
-import CourseHeroBanner from "./Components/CourseHeroBanner";
-import ImageSlider from "./Components/ImageSlider";
+import CourseHeroBanner from "./components/CourseHeroBanner";
+import ImageSlider from "./components/ImageSlider";
 
-import ToolStack from "./Components/ToolStack";
+import ToolStack from "./components/ToolStack";
 
 const heroStats = [
    { label: "Duration", value: "24 Weeks" },

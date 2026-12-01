@@ -4,13 +4,13 @@ import birendraImg from "../assets/alumni/birendra_kumar.png";
 import rajaImg from "../assets/alumni/raja_singh.png";
 import mithunImg from "../assets/alumni/mithun_prajapati.png";
 
-import BannerSlider from "../Components/BannerSlider";
-import AdvancedApplyPopup from "../Components/AdvancedApplyPopup";
-import FeatureStrip from "../Components/FeatureStrip";
-import ProgramExplorer from "../Components/ProgramExplorer";
-import Testimonial from "../Components/testimonial";
-import LearnerBenefits from "../Components/LearnerBenefits";
-import ClientsCarousel from "../Components/our_alumni2";
+import BannerSlider from "../components/BannerSlider";
+import AdvancedApplyPopup from "../components/AdvancedApplyPopup";
+import FeatureStrip from "../components/FeatureStrip";
+import ProgramExplorer from "../components/ProgramExplorer";
+import Testimonial from "../components/testimonial";
+import LearnerBenefits from "../components/LearnerBenefits";
+import ClientsCarousel from "../components/our_alumni2";
 import {
   FaQuoteLeft,
   FaNetworkWired,

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import AdvancedApplyPopup from "../../../Components/AdvancedApplyPopup";
+import AdvancedApplyPopup from "../../../components/AdvancedApplyPopup";
 
 const DownloadBrochureButton = ({ courseValue, brochureLink, className = "btn-sec", label = "Full Syllabus" }) => {
   const [showPopup, setShowPopup] = useState(false);

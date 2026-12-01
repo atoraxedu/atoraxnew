@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import ApplyNowButton from "./ApplyNowButton";
-import AdvancedApplyPopup from "../../../Components/AdvancedApplyPopup";
+import AdvancedApplyPopup from "../../../components/AdvancedApplyPopup";
 
 /**
  * CourseInfoStrip

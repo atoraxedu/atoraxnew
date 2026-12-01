@@ -1,4 +1,4 @@
-import PaymentPlanWidget from "../../Components/PaymentPlanWidget";
+import PaymentPlanWidget from "../../components/PaymentPlanWidget";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -33,20 +33,20 @@ import {
 
 import posterImage from "../../assets/Advanced Course Images/Investment banking/INB.png";
 import Flashaidlogo from "../../assets/Flashaidlogo.jpg";
-import Certification from "./Components/Certification";
-import ClientsCarousel from "../../Components/our_alumni";
-import ApplyNowButton from "./Components/ApplyNowButton";
-import ApplyForm from "./Components/ApplyForm";
-import CourseHeroBanner from "./Components/CourseHeroBanner";
-import ImageSlider from "./Components/ImageSlider";
+import Certification from "./components/Certification";
+import ClientsCarousel from "../../components/our_alumni";
+import ApplyNowButton from "./components/ApplyNowButton";
+import ApplyForm from "./components/ApplyForm";
+import CourseHeroBanner from "./components/CourseHeroBanner";
+import ImageSlider from "./components/ImageSlider";
 
-import TopOnePercent from "../../Components/TopOnePercent";
-import CareerSupport from "../../Components/CareerSupport";
-import ProgramCohorts from "./Components/ProgramCohorts";
-import AdvanceBanner from "./Components/AdvanceBanner";
+import TopOnePercent from "../../components/TopOnePercent";
+import CareerSupport from "../../components/CareerSupport";
+import ProgramCohorts from "./components/ProgramCohorts";
+import AdvanceBanner from "./components/AdvanceBanner";
 
-import DownloadBrochureButton from "./Components/DownloadBrochureButton";
-import CountdownTimer from "./Components/CountdownTimer";
+import DownloadBrochureButton from "./components/DownloadBrochureButton";
+import CountdownTimer from "./components/CountdownTimer";
 import ibBrochure from "../../../atorax/Investment Banking Advanced Program.pdf";
 
 const heroStats = [

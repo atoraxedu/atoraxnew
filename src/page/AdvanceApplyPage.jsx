@@ -1,5 +1,5 @@
 import React from "react";
-// import AdvancedApplyPopup from "../Components/AdvancedApplyPopup";
+// import AdvancedApplyPopup from "../components/AdvancedApplyPopup";
 import { useNavigate } from "react-router-dom";
 
 const AdvanceApplyPage = () => {

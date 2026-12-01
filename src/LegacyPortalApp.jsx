@@ -3,9 +3,9 @@ import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-
 import LegacyStyles from './LegacyStyles';
 import './axiosConfig';
 
-import Header from './Components/Header';
-import Footer from './Components/Footer';
-import ScrollToTop from './Components/ScrollToTop';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 import SmoothScroll from './SmoothScroll';
 import PageNotFound from './PageNotFound';
 
@@ -30,7 +30,7 @@ import Attendance from './page/Attendance';
 import AdvanceApplyPage from './page/AdvanceApplyPage';
 import AdvanceForm from './page/AdvanceForm';
 import EventDetails from './page/EventDetails';
-import Verified from './Components/Verified';
+import Verified from './components/Verified';
 
 // Admin
 import AdminHeader from './Admin/AdminHeader';

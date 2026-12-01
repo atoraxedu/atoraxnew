@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import API from "../API";
-import Header from "../Components/Header";
+import Header from "../components/Header";
 import { Helmet } from 'react-helmet-async';
 import toast, { Toaster } from "react-hot-toast";
 

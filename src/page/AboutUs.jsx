@@ -35,7 +35,7 @@ import { FaBookOpen } from "react-icons/fa";
 import { BsBriefcaseFill } from "react-icons/bs";
 import { BsFillLaptopFill } from "react-icons/bs";
 import { GiOnTarget } from "react-icons/gi";
-import Getintouch from "../Components/Getintouch";
+import Getintouch from "../components/Getintouch";
 
 const AboutUs = () => {
   useEffect(() => {

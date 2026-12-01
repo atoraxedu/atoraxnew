@@ -12,9 +12,9 @@ import {
 } from "lucide-react";
 import { Toaster } from "react-hot-toast";
 
-import ClientsCarousel from "../Components/our_alumni";
-import AuthorityMarquee from "../Components/AuthorityMarquee";
-// import AdvancedApplyPopup from "../Components/AdvancedApplyPopup";
+import ClientsCarousel from "../components/our_alumni";
+import AuthorityMarquee from "../components/AuthorityMarquee";
+// import AdvancedApplyPopup from "../components/AdvancedApplyPopup";
 import CountdownTimer from "./AdvanceCourse/Components/CountdownTimer";
 
 const programs = [

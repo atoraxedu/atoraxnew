@@ -1,4 +1,4 @@
-import PaymentPlanWidget from "../../Components/PaymentPlanWidget";
+import PaymentPlanWidget from "../../components/PaymentPlanWidget";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -26,18 +26,18 @@ import {
 } from "lucide-react";
 
 import Flashaidlogo from "../../assets/Flashaidlogo.jpg";
-import Certification from "./Components/Certification";
-import ClientsCarousel from "../../Components/our_alumni";
-import ApplyNowButton from "./Components/ApplyNowButton";
-import ApplyForm from "./Components/ApplyForm";
-import CourseHeroBanner from "./Components/CourseHeroBanner";
+import Certification from "./components/Certification";
+import ClientsCarousel from "../../components/our_alumni";
+import ApplyNowButton from "./components/ApplyNowButton";
+import ApplyForm from "./components/ApplyForm";
+import CourseHeroBanner from "./components/CourseHeroBanner";
 
-import ToolStack from "./Components/ToolStack";
-import TopOnePercent from "../../Components/TopOnePercent";
-import DownloadBrochureButton from "./Components/DownloadBrochureButton";
-import CountdownTimer from "./Components/CountdownTimer";
+import ToolStack from "./components/ToolStack";
+import TopOnePercent from "../../components/TopOnePercent";
+import DownloadBrochureButton from "./components/DownloadBrochureButton";
+import CountdownTimer from "./components/CountdownTimer";
 const genaiBrochure = "";
-import AdvanceBanner from "./Components/AdvanceBanner";
+import AdvanceBanner from "./components/AdvanceBanner";
 
 const heroStats = [
   { label: "Duration", value: "24 Weeks" },

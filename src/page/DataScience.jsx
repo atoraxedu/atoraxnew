@@ -1,4 +1,4 @@
-import PaymentPlanWidget from "../Components/PaymentPlanWidget";
+import PaymentPlanWidget from "../components/PaymentPlanWidget";
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
@@ -6,19 +6,19 @@ import {
   ShieldCheck, Workflow, Layers, ArrowRight,
   Briefcase, TrendingUp, Landmark, BarChart3, UserCheck, Code
 } from "lucide-react";
-import AdvancedApplyPopup from "../Components/AdvancedApplyPopup";
-import PremiumCurriculum from "../Components/PremiumCurriculum";
-import ProgramStatsBar from "../Components/ProgramStatsBar";
-import TopOnePercent from "../Components/TopOnePercent";
+import AdvancedApplyPopup from "../components/AdvancedApplyPopup";
+import PremiumCurriculum from "../components/PremiumCurriculum";
+import ProgramStatsBar from "../components/ProgramStatsBar";
+import TopOnePercent from "../components/TopOnePercent";
 import Certification from "./AdvanceCourse/Components/Certification";
 import ApplyNowButton from "./AdvanceCourse/Components/ApplyNowButton";
-import SalaryGrowth from "../Components/SalaryGrowth";
-import CareerOutcomes from "../Components/CareerOutcomes";
-import MarketLeaders from "../Components/MarketLeaders";
-import MeetYourMentors from "../Components/MeetYourMentors";
-import FloatingNav from "../Components/FloatingNav";
-import AuthorityMarquee from "../Components/AuthorityMarquee";
-import MncReviews from "../Components/MncReviews";
+import SalaryGrowth from "../components/SalaryGrowth";
+import CareerOutcomes from "../components/CareerOutcomes";
+import MarketLeaders from "../components/MarketLeaders";
+import MeetYourMentors from "../components/MeetYourMentors";
+import FloatingNav from "../components/FloatingNav";
+import AuthorityMarquee from "../components/AuthorityMarquee";
+import MncReviews from "../components/MncReviews";
 import "./DataScience.css";
 
 import heroDsGraphic from "../assets/ds_hero_gold_1.png";

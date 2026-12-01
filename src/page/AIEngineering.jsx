@@ -9,15 +9,15 @@ import {
   Sparkles, Box, FileText, CheckCircle2, Search, Lock, ExternalLink,
   Compass, Rocket, ChevronRight, Server, Flame, BarChart3, Cloud
 } from "lucide-react";
-import AdvancedApplyPopup from "../Components/AdvancedApplyPopup";
-import PaymentPlanWidget from "../Components/PaymentPlanWidget";
-import MeetYourMentors from "../Components/MeetYourMentors";
-import AuthorityMarquee from "../Components/AuthorityMarquee";
-import MarketLeaders from "../Components/MarketLeaders";
-import ProgramStatsBar from "../Components/ProgramStatsBar";
-import PremiumCurriculum from "../Components/PremiumCurriculum";
-import SalaryGrowth from "../Components/SalaryGrowth";
-import CareerOutcomes from "../Components/CareerOutcomes";
+import AdvancedApplyPopup from "../components/AdvancedApplyPopup";
+import PaymentPlanWidget from "../components/PaymentPlanWidget";
+import MeetYourMentors from "../components/MeetYourMentors";
+import AuthorityMarquee from "../components/AuthorityMarquee";
+import MarketLeaders from "../components/MarketLeaders";
+import ProgramStatsBar from "../components/ProgramStatsBar";
+import PremiumCurriculum from "../components/PremiumCurriculum";
+import SalaryGrowth from "../components/SalaryGrowth";
+import CareerOutcomes from "../components/CareerOutcomes";
 import ApplyNowButton from "./AdvanceCourse/Components/ApplyNowButton";
 import cyberTechBg from "../assets/cyber_tech_bg.png";
 import cyberTechBg2 from "../assets/cyber_tech_bg_2.png";

@@ -6,19 +6,19 @@ import {
   Building2, BadgeCheck, UserCheck, TrendingUp, HeartPulse, Users,
   DollarSign, GraduationCap, Code, Layers, Briefcase, Landmark
 } from "lucide-react";
-import AdvancedApplyPopup from "../Components/AdvancedApplyPopup";
-import PremiumCurriculum from "../Components/PremiumCurriculum";
-import ProgramStatsBar from "../Components/ProgramStatsBar";
-import AuthorityMarquee from "../Components/AuthorityMarquee";
-import NonTechReviewsMarquee from "../Components/NonTechReviewsMarquee";
+import AdvancedApplyPopup from "../components/AdvancedApplyPopup";
+import PremiumCurriculum from "../components/PremiumCurriculum";
+import ProgramStatsBar from "../components/ProgramStatsBar";
+import AuthorityMarquee from "../components/AuthorityMarquee";
+import NonTechReviewsMarquee from "../components/NonTechReviewsMarquee";
 import Certification from "./AdvanceCourse/Components/Certification";
-import SalaryGrowth from "../Components/SalaryGrowth";
-import CareerOutcomes from "../Components/CareerOutcomes";
-import MarketLeaders from "../Components/MarketLeaders";
-import MeetYourMentors from "../Components/MeetYourMentors";
+import SalaryGrowth from "../components/SalaryGrowth";
+import CareerOutcomes from "../components/CareerOutcomes";
+import MarketLeaders from "../components/MarketLeaders";
+import MeetYourMentors from "../components/MeetYourMentors";
 import { courseMentors } from "../data/courseMentors";
-import PaymentPlanWidget from "../Components/PaymentPlanWidget";
-import FloatingNav from "../Components/FloatingNav";
+import PaymentPlanWidget from "../components/PaymentPlanWidget";
+import FloatingNav from "../components/FloatingNav";
 import ApplyNowButton from "./AdvanceCourse/Components/ApplyNowButton";
 import "./SoftwareDeveloper.css"; // Static CSS to prevent blinking
 
