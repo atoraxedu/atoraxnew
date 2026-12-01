@@ -47,25 +47,25 @@ import {
 
 import posterImage from "../../../atorax/images/poster/datascience.png";
 import Flashaidlogo from "../../assets/Flashaidlogo.jpg";
-import Certification from "./components/Certification";
-import StoreSection from "./components/StoreSection";
+import Certification from "./Components/Certification";
+import StoreSection from "./Components/StoreSection";
 import ClientsCarousel from "../../components/our_alumni";
-import ApplyNowButton from "./components/ApplyNowButton";
+import ApplyNowButton from "./Components/ApplyNowButton";
 import TopOnePercent from "../../components/TopOnePercent";
 import CareerSupport from "../../components/CareerSupport";
-import ProgramCohorts from "./components/ProgramCohorts";
-import AdvanceBanner from "./components/AdvanceBanner";
+import ProgramCohorts from "./Components/ProgramCohorts";
+import AdvanceBanner from "./Components/AdvanceBanner";
 
 
-import ApplyForm from "./components/ApplyForm";
-import DownloadBrochureButton from "./components/DownloadBrochureButton";
-import CountdownTimer from "./components/CountdownTimer";
+import ApplyForm from "./Components/ApplyForm";
+import DownloadBrochureButton from "./Components/DownloadBrochureButton";
+import CountdownTimer from "./Components/CountdownTimer";
 import dsBrochure from "../../../atorax/DataScienceAdvancedProgram.pdf";
 
-import CourseHeroBanner from "./components/CourseHeroBanner";
-import ImageSlider from "./components/ImageSlider";
+import CourseHeroBanner from "./Components/CourseHeroBanner";
+import ImageSlider from "./Components/ImageSlider";
 
-import ToolStack from "./components/ToolStack";
+import ToolStack from "./Components/ToolStack";
 
 const heroStats = [
    { label: "Duration", value: "24 Weeks" },

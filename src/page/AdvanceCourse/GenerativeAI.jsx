@@ -26,18 +26,18 @@ import {
 } from "lucide-react";
 
 import Flashaidlogo from "../../assets/Flashaidlogo.jpg";
-import Certification from "./components/Certification";
+import Certification from "./Components/Certification";
 import ClientsCarousel from "../../components/our_alumni";
-import ApplyNowButton from "./components/ApplyNowButton";
-import ApplyForm from "./components/ApplyForm";
-import CourseHeroBanner from "./components/CourseHeroBanner";
+import ApplyNowButton from "./Components/ApplyNowButton";
+import ApplyForm from "./Components/ApplyForm";
+import CourseHeroBanner from "./Components/CourseHeroBanner";
 
-import ToolStack from "./components/ToolStack";
+import ToolStack from "./Components/ToolStack";
 import TopOnePercent from "../../components/TopOnePercent";
-import DownloadBrochureButton from "./components/DownloadBrochureButton";
-import CountdownTimer from "./components/CountdownTimer";
+import DownloadBrochureButton from "./Components/DownloadBrochureButton";
+import CountdownTimer from "./Components/CountdownTimer";
 const genaiBrochure = "";
-import AdvanceBanner from "./components/AdvanceBanner";
+import AdvanceBanner from "./Components/AdvanceBanner";
 
 const heroStats = [
   { label: "Duration", value: "24 Weeks" },
